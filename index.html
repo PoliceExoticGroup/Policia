@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Policial · Expediente EB-2025-0347</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes: Inter y JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
+                linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Estilo sutil para el reproductor HTML5 en modo oscuro */
+        audio {
+            filter: invert(0.92) hue-rotate(180deg);
+            border-radius: 0.75rem;
+        }
+        /* Transición suave de vistas */
+        .view-fade {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .view-hidden {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+        }
+        /* Pulso sutil de estado activo */
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .status-dot {
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- ==================== VISTA 1: PANTALLA DE ACCESO (LOGIN) ==================== -->
+    <main id="loginView" class="view-fade flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-lg">
+            <!-- Encabezado superior con placa y clasificación -->
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 border border-amber-500/40 shadow-lg shadow-amber-900/20 mb-4 relative">
+                    <!-- Icono Placa Policial -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3v5.5c0 4.97-3.21 9.57-7.5 11-4.29-1.43-7.5-6.03-7.5-11V6L12 3z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8l1.23 2.49 2.75.4-1.99 1.94.47 2.74L12 14.27l-2.46 1.3.47-2.74-1.99-1.94 2.75-.4L12 8z" />
+                    </svg>
+                    <span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-cyan-400 border-2 border-slate-950 status-dot"></span>
+                </div>
+                <div class="flex items-center justify-center gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-bold tracking-widest uppercase bg-red-500/15 text-red-400 border border-red-500/30">
+                        Confidencial
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-bold tracking-widest uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                        Caso Reabierto
+                    </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                    Portal de Acceso Policial
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400 font-mono-tech mt-1">
+                    COMISARÍA DE SABADELL · EXP. <span class="text-amber-400 font-semibold">EB-2025-0347</span>
+                </p>
+            </div>
+
+            <!-- Tarjeta principal de Login -->
+            <div class="bg-slate-900/85 backdrop-blur-md border border-slate-800/90 rounded-2xl shadow-2xl shadow-black/60 p-5 sm:p-7 relative overflow-hidden">
+                <!-- Línea superior decorativa en cian/dorado -->
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-amber-400 to-cyan-500"></div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-5">
+                    <!-- Acordeón principal: Ver acertijo de acceso -->
+                    <div class="rounded-xl bg-slate-950/90 border border-cyan-500/30 overflow-hidden">
+                        <button
+                            type="button"
+                            onclick="toggleAccordion('riddlePanel', 'riddleChevron')"
+                            class="w-full px-4 py-3.5 flex items-center justify-between text-left bg-cyan-950/30 hover:bg-cyan-900/30 transition-colors cursor-pointer"
+                            aria-expanded="false"
+                        >
+                            <span class="flex items-center gap-2.5 text-xs font-mono-tech font-bold text-cyan-300 uppercase tracking-wider">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Ver acertijo de acceso
+                            </span>
+                            <svg id="riddleChevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-400 transition-transform duration-200 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Contenido desplegable del acertijo -->
+                        <div id="riddlePanel" class="hidden border-t border-slate-800/80 p-4 space-y-4">
+                            <div class="text-sm text-slate-200 leading-relaxed space-y-2 bg-slate-900/70 p-3.5 rounded-lg border border-slate-800/70 italic">
+                                <p>Sin garganta canto, sin manos me froto y sin reloj mido el calor.</p>
+                                <p>Vivo escondido entre la hierba y el ladrido lejano del patio; cuando el día se apaga, afilo mi música sin que nadie vea mis labios moverse.</p>
+                                <p>Dicen que traigo suerte, que soy buen termómetro y que a veces me confunden con el silencio de la noche… hasta que subo el volumen.</p>
+                                <p>Si quieres oírme más rápido, sube el termómetro; si buscas de dónde sale el sonido, mira más abajo de lo que imaginas.</p>
+                                <p class="font-bold not-italic text-amber-400 pt-1">¿Quién soy?</p>
+                            </div>
+
+                            <!-- 3 Desplegables internos independientes para las pistas -->
+                            <div class="space-y-2">
+                                <p class="text-[11px] font-mono-tech font-semibold text-slate-400 uppercase tracking-wider">Pistas graduales</p>
+
+                                <!-- Pista 1 -->
+                                <div class="rounded-lg border border-slate-800 bg-slate-900/60 overflow-hidden">
+                                    <button
+                                        type="button"
+                                        onclick="toggleAccordion('hint1Panel', 'hint1Chevron')"
+                                        class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-slate-800/60 transition-colors cursor-pointer"
+                                    >
+                                        <span class="text-xs font-mono-tech text-amber-300 font-semibold">Pista 1</span>
+                                        <svg id="hint1Chevron" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </button>
+                                    <div id="hint1Panel" class="hidden px-3.5 pb-3 pt-1 text-xs text-slate-300 border-t border-slate-800/60">
+                                        No tengo cuerdas vocales; mi "voz" nace del roce de dos partes de mi propio cuerpo.
+                                    </div>
+                                </div>
+
+                                <!-- Pista 2 -->
+                                <div class="rounded-lg border border-slate-800 bg-slate-900/60 overflow-hidden">
+                                    <button
+                                        type="button"
+                                        onclick="toggleAccordion('hint2Panel', 'hint2Chevron')"
+                                        class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-slate-800/60 transition-colors cursor-pointer"
+                                    >
+                                        <span class="text-xs font-mono-tech text-amber-300 font-semibold">Pista 2</span>
+                                        <svg id="hint2Chevron" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </button>
+                                    <div id="hint2Panel" class="hidden px-3.5 pb-3 pt-1 text-xs text-slate-300 border-t border-slate-800/60">
+                                        El ritmo de mi canto cambia según la temperatura ambiental.
+                                    </div>
+                                </div>
+
+                                <!-- Pista 3 -->
+                                <div class="rounded-lg border border-slate-800 bg-slate-900/60 overflow-hidden">
+                                    <button
+                                        type="button"
+                                        onclick="toggleAccordion('hint3Panel', 'hint3Chevron')"
+                                        class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-slate-800/60 transition-colors cursor-pointer"
+                                    >
+                                        <span class="text-xs font-mono-tech text-amber-300 font-semibold">Pista 3</span>
+                                        <svg id="hint3Chevron" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </button>
+                                    <div id="hint3Panel" class="hidden px-3.5 pb-3 pt-1 text-xs text-slate-300 border-t border-slate-800/60">
+                                        Los órganos auditivos no los tengo en la cabeza, sino en las patas delanteras.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campo de contraseña -->
+                    <div>
+                        <label for="passwordInput" class="block text-xs font-mono-tech font-bold text-slate-300 uppercase tracking-wider mb-2">
+                            Clave de autorización
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </span>
+                            <input
+                                id="passwordInput"
+                                type="password"
+                                autocomplete="off"
+                                placeholder="Introduce la palabra clave..."
+                                class="w-full pl-10 pr-12 py-3 rounded-xl bg-slate-950 border border-slate-700/80 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 text-white placeholder-slate-500 text-sm font-mono-tech outline-none transition-all"
+                            />
+                            <button
+                                type="button"
+                                onclick="togglePasswordVisibility()"
+                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+                                title="Mostrar u ocultar clave"
+                            >
+                                <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje de error estilizado -->
+                    <div id="errorBox" class="hidden rounded-xl bg-red-950/60 border border-red-500/40 px-4 py-3 flex items-start gap-2.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p class="text-xs text-red-300 font-medium leading-snug">
+                            Acceso denegado. La clave introducida no coincide con la autorización del expediente.
+                        </p>
+                    </div>
+
+                    <!-- Botón de acceso -->
+                    <button
+                        type="submit"
+                        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 via-cyan-500 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-slate-950 font-bold text-sm uppercase tracking-wider shadow-lg shadow-cyan-950/60 transition-all active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                        </svg>
+                        Acceder al expediente
+                    </button>
+                </form>
+            </div>
+
+            <p class="text-center text-[11px] font-mono-tech text-slate-500 mt-5">
+                SISTEMA INTERNO DE INVESTIGACIÓN · ACCESO REGISTRADO
+            </p>
+        </div>
+    </main>
+
+    <!-- ==================== VISTA 2: PANEL CONFIDENCIAL ==================== -->
+    <div id="dashboardView" class="hidden view-fade view-hidden flex-1 flex flex-col">
+        <!-- Barra superior fija -->
+        <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-900 border border-amber-500/40 flex items-center justify-center shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3v5.5c0 4.97-3.21 9.57-7.5 11-4.29-1.43-7.5-6.03-7.5-11V6L12 3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white leading-tight">Comisaría de Sabadell</p>
+                        <p class="text-[11px] font-mono-tech text-cyan-400 leading-tight">EXP. EB-2025-0347</p>
+                    </div>
+                </div>
+
+                <!-- Botón Cerrar sesión segura -->
+                <button
+                    type="button"
+                    onclick="handleLogout()"
+                    class="px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900 hover:bg-red-950/60 border border-slate-700 hover:border-red-500/40 text-xs font-semibold text-slate-200 hover:text-red-300 transition-all cursor-pointer flex items-center gap-2"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span class="hidden sm:inline">Cerrar sesión segura</span>
+                    <span class="sm:hidden">Salir</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenido principal del panel -->
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-8 flex-1">
+
+            <!-- Cabecera del Expediente -->
+            <section class="relative rounded-2xl bg-slate-900/85 border border-slate-800 p-5 sm:p-7 shadow-xl overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-cyan-400 to-amber-500"></div>
+
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-bold tracking-widest uppercase bg-red-500/15 text-red-400 border border-red-500/30">
+                                Confidencial
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-bold tracking-widest uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 status-dot"></span>
+                                Caso Reabierto
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech font-semibold tracking-wider uppercase bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                                Nivel 4
+                            </span>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-mono-tech text-slate-400 uppercase tracking-widest">Expediente Oficial</p>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-0.5">
+                                EB-2025-0347 · <span class="text-amber-400">Erik Bautista</span>
+                            </h2>
+                        </div>
+                    </div>
+
+                    <!-- Botón destacado para descargar Acta Forense -->
+                    <div class="shrink-0">
+                        <button
+                            type="button"
+                            onclick="downloadForensicReport()"
+                            class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-900/30 transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2.5"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>Descargar Acta Forense (.txt)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ficha de metadatos del expediente -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-6 pt-6 border-t border-slate-800/80">
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
+                        <p class="text-[10px] font-mono-tech uppercase tracking-wider text-slate-400">Víctima</p>
+                        <p class="text-sm font-semibold text-white mt-1">Erik Bautista</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
+                        <p class="text-[10px] font-mono-tech uppercase tracking-wider text-slate-400">Fecha de defunción</p>
+                        <p class="text-sm font-mono-tech font-semibold text-cyan-300 mt-1">15/01/2025 – 03:47 h</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
+                        <p class="text-[10px] font-mono-tech uppercase tracking-wider text-slate-400">Reapertura</p>
+                        <p class="text-sm font-mono-tech font-semibold text-amber-300 mt-1">25/01/2026</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5">
+                        <p class="text-[10px] font-mono-tech uppercase tracking-wider text-slate-400">Investigadora asignada</p>
+                        <p class="text-sm font-semibold text-white mt-1">Saray la Minguita</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 p-3.5 sm:col-span-2 lg:col-span-1">
+                        <p class="text-[10px] font-mono-tech uppercase tracking-wider text-slate-400">Comisario</p>
+                        <p class="text-sm font-semibold text-white mt-1">Jordi</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección principal: Grabaciones escuchables (.mp4) -->
+            <section class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white tracking-tight">Grabaciones escuchables (.mp4)</h3>
+                            <p class="text-xs text-slate-400">Archivos de audio custodiados en el expediente. Puedes vincular un archivo <span class="font-mono-tech text-cyan-300">.mp4</span> local en cada slot.</p>
+                        </div>
+                    </div>
+                    <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono-tech text-slate-400">
+                        3 ARCHIVOS REGISTRADOS
+                    </span>
+                </div>
+
+                <!-- Grid de 3 tarjetas de audio -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                    <!-- Tarjeta 1: grabacion_01_llamada_urgencias.mp4 -->
+                    <article class="bg-slate-900/85 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-lg transition-all">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0">
+                                        <!-- Icono onda de audio -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 10v4m4-7v10m4-13v16m4-10v4m4-2v0" />
+                                        </svg>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono-tech font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 uppercase">
+                                        .MP4
+                                    </span>
+                                </div>
+                                <span id="status-01" class="text-[10px] font-mono-tech text-slate-400 uppercase tracking-wider">
+                                    Sin archivo local
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Llamada al 112 / Registro de la madrugada</h4>
+                                <p class="text-[11px] font-mono-tech text-amber-400/90 mt-1 break-all">grabacion_01_llamada_urgencias.mp4</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <audio id="player-01" controls class="w-full h-10 bg-slate-950" src="grabacion_01_llamada_urgencias.mp4">
+                                Tu navegador no soporta la reproducción de audio MP4.
+                            </audio>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="togglePlay('player-01', this)"
+                                    class="flex-1 min-w-[120px] px-3.5 py-2 rounded-xl bg-cyan-600/90 hover:bg-cyan-500 text-slate-950 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                    Reproducir / Pausar
+                                </button>
+                                <label class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer text-center">
+                                    Cargar .mp4
+                                    <input type="file" accept=".mp4,video/mp4,audio/mp4,audio/*" class="hidden" onchange="loadLocalMedia(event, 'player-01', 'status-01')">
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 2: grabacion_02_testimonio_gloria.mp4 -->
+                    <article class="bg-slate-900/85 border border-slate-800 hover:border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-lg transition-all">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
+                                        <!-- Icono micrófono -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                                        </svg>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono-tech font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 uppercase">
+                                        .MP4
+                                    </span>
+                                </div>
+                                <span id="status-02" class="text-[10px] font-mono-tech text-slate-400 uppercase tracking-wider">
+                                    Sin archivo local
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Declaración de Gloria - Jefa de la ZIPO</h4>
+                                <p class="text-[11px] font-mono-tech text-amber-400/90 mt-1 break-all">grabacion_02_testimonio_gloria.mp4</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <audio id="player-02" controls class="w-full h-10 bg-slate-950" src="grabacion_02_testimonio_gloria.mp4">
+                                Tu navegador no soporta la reproducción de audio MP4.
+                            </audio>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="togglePlay('player-02', this)"
+                                    class="flex-1 min-w-[120px] px-3.5 py-2 rounded-xl bg-cyan-600/90 hover:bg-cyan-500 text-slate-950 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                    Reproducir / Pausar
+                                </button>
+                                <label class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer text-center">
+                                    Cargar .mp4
+                                    <input type="file" accept=".mp4,video/mp4,audio/mp4,audio/*" class="hidden" onchange="loadLocalMedia(event, 'player-02', 'status-02')">
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 3: grabacion_03_nota_de_voz_saray.mp4 -->
+                    <article class="bg-slate-900/85 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-lg transition-all">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0">
+                                        <!-- Icono onda de audio -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 10v4m4-7v10m4-13v16m4-10v4m4-2v0" />
+                                        </svg>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono-tech font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 uppercase">
+                                        .MP4
+                                    </span>
+                                </div>
+                                <span id="status-03" class="text-[10px] font-mono-tech text-slate-400 uppercase tracking-wider">
+                                    Sin archivo local
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Nota de voz de Saray la Minguita</h4>
+                                <p class="text-[11px] font-mono-tech text-amber-400/90 mt-1 break-all">grabacion_03_nota_de_voz_saray.mp4</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <audio id="player-03" controls class="w-full h-10 bg-slate-950" src="grabacion_03_nota_de_voz_saray.mp4">
+                                Tu navegador no soporta la reproducción de audio MP4.
+                            </audio>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="togglePlay('player-03', this)"
+                                    class="flex-1 min-w-[120px] px-3.5 py-2 rounded-xl bg-cyan-600/90 hover:bg-cyan-500 text-slate-950 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                    Reproducir / Pausar
+                                </button>
+                                <label class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer text-center">
+                                    Cargar .mp4
+                                    <input type="file" accept=".mp4,video/mp4,audio/mp4,audio/*" class="hidden" onchange="loadLocalMedia(event, 'player-03', 'status-03')">
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página discreto -->
+        <footer class="border-t border-slate-800/70 py-4 px-4 sm:px-6 text-center">
+            <p class="text-[11px] font-mono-tech text-slate-500">
+                COMISARÍA DE SABADELL · DOCUMENTACIÓN CONFIDENCIAL · EXPEDIENTE EB-2025-0347
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * Abre o cierra un acordeón y rota su icono chevron.
+         */
+        function toggleAccordion(panelId, chevronId) {
+            const panel = document.getElementById(panelId);
+            const chevron = document.getElementById(chevronId);
+            if (!panel) return;
+            const isHidden = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden');
+            if (chevron) {
+                chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+        }
+
+        /**
+         * Alterna la visibilidad de la contraseña en el campo de login.
+         */
+        function togglePasswordVisibility() {
+            const input = document.getElementById('passwordInput');
+            if (!input) return;
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        /**
+         * Valida la contraseña aceptando: Grillo, grillo, ElGrillo, El Grillo
+         * (insensible a mayúsculas/minúsculas y espacios extra).
+         */
+        function isValidPassword(rawValue) {
+            const normalized = (rawValue || '').trim().toLowerCase().replace(/\s+/g, '');
+            return normalized === 'grillo' || normalized === 'elgrillo';
+        }
+
+        /**
+         * Gestiona el inicio de sesión con transición suave al panel confidencial.
+         */
+        function handleLogin(event) {
+            event.preventDefault();
+            const input = document.getElementById('passwordInput');
+            const errorBox = document.getElementById('errorBox');
+            const loginView = document.getElementById('loginView');
+            const dashboardView = document.getElementById('dashboardView');
+
+            if (isValidPassword(input.value)) {
+                errorBox.classList.add('hidden');
+                loginView.classList.add('view-hidden');
+                setTimeout(() => {
+                    loginView.classList.add('hidden');
+                    dashboardView.classList.remove('hidden');
+                    // Forzar reflujo para activar la transición
+                    void dashboardView.offsetWidth;
+                    dashboardView.classList.remove('view-hidden');
+                }, 260);
+            } else {
+                errorBox.classList.remove('hidden');
+                input.focus();
+                input.select();
+            }
+        }
+
+        /**
+         * Cierra la sesión segura, detiene cualquier audio activo y vuelve al login.
+         */
+        function handleLogout() {
+            const loginView = document.getElementById('loginView');
+            const dashboardView = document.getElementById('dashboardView');
+            const input = document.getElementById('passwordInput');
+
+            // Detener todos los reproductores
+            ['player-01', 'player-02', 'player-03'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.pause();
+            });
+
+            dashboardView.classList.add('view-hidden');
+            setTimeout(() => {
+                dashboardView.classList.add('hidden');
+                loginView.classList.remove('hidden');
+                void loginView.offsetWidth;
+                loginView.classList.remove('view-hidden');
+                if (input) input.value = '';
+            }, 260);
+        }
+
+        /**
+         * Reproduce o pausa un reproductor de audio MP4.
+         */
+        function togglePlay(playerId) {
+            const player = document.getElementById(playerId);
+            if (!player) return;
+            if (player.paused) {
+                player.play().catch(() => {});
+            } else {
+                player.pause();
+            }
+        }
+
+        /**
+         * Permite cargar un archivo .mp4 local en el reproductor correspondiente.
+         */
+        function loadLocalMedia(event, playerId, statusId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const player = document.getElementById(playerId);
+            const status = document.getElementById(statusId);
+            const objectUrl = URL.createObjectURL(file);
+            player.src = objectUrl;
+            player.load();
+            if (status) {
+                status.textContent = 'CARGADO: ' + (file.name.length > 18 ? file.name.slice(0, 18) + '…' : file.name);
+                status.classList.remove('text-slate-400');
+                status.classList.add('text-emerald-400');
+            }
+        }
+
+        /**
+         * Genera y descarga el Acta Forense oficial en formato .txt.
+         */
+        function downloadForensicReport() {
+            const reportText = [
+                "=================================================================",
+                "                    COMISARÍA DE SABADELL",
+                "                ACTA FORENSE OFICIAL · NIVEL 4",
+                "=================================================================",
+                "",
+                "EXPEDIENTE:               EB-2025-0347",
+                "CLASIFICACIÓN:            CONFIDENCIAL",
+                "ESTADO DEL CASO:          CASO REABIERTO",
+                "",
+                "-----------------------------------------------------------------",
+                "1. DATOS DEL FALLECIMIENTO Y REAPERTURA",
+                "-----------------------------------------------------------------",
+                "Víctima:                  Erik Bautista",
+                "Fecha de defunción:       15/01/2025",
+                "Hora estimada:            03:47 h",
+                "Fecha de reapertura:      25/01/2026",
+                "Investigadora asignada:   Saray la Minguita",
+                "Comisario responsable:    Jordi",
+                "",
+                "-----------------------------------------------------------------",
+                "2. DETERMINACIÓN PRELIMINAR",
+                "-----------------------------------------------------------------",
+                "Se levanta la presente Acta Forense tras la reapertura oficial",
+                "del expediente EB-2025-0347 el 25/01/2026. Queda constancia del",
+                "fallecimiento de Erik Bautista en fecha 15/01/2025 a las 03:47 h",
+                "bajo revisión de las diligencias y archivos de audio custodiados",
+                "en la unidad de investigación.",
+                "",
+                "-----------------------------------------------------------------",
+                "3. REGISTRO DE PRUEBAS DE AUDIO (.MP4)",
+                "-----------------------------------------------------------------",
+                "01) grabacion_01_llamada_urgencias.mp4",
+                "    Descripción: Llamada al 112 / Registro de la madrugada",
+                "",
+                "02) grabacion_02_testimonio_gloria.mp4",
+                "    Descripción: Declaración de Gloria - Jefa de la ZIPO",
+                "",
+                "03) grabacion_03_nota_de_voz_saray.mp4",
+                "    Descripción: Nota de voz de Saray la Minguita",
+                "",
+                "-----------------------------------------------------------------",
+                "4. DILIGENCIA Y FIRMA",
+                "-----------------------------------------------------------------",
+                "Documento expedido para uso interno de investigación policial.",
+                "",
+                "Comisario:                Jordi",
+                "Investigadora asignada:   Saray la Minguita",
+                "Fecha de emisión:         25/01/2026",
+                "================================================================="
+            ].join("\n");
+
+            const blob = new Blob([reportText], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Acta_Forense_EB-2025-0347.txt";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
